@@ -18,7 +18,7 @@ composer require blackcube/oauth2
 
 ## Philosophy
 
-This package is a toolbox, not a turnkey solution. It provides interfaces and tools, never concrete implementations. The application that integrates it decides everything: storage, tables, business logic, routes.
+This package is a toolbox, not a turnkey solution. It provides interfaces and tools; of those interfaces, it implements only `CypherKeyInterface` (`CypherKey`). The application that integrates it decides everything: storage, tables, business logic, routes.
 
 **Principles:**
 
@@ -115,7 +115,7 @@ Your application must provide implementations for these interfaces per populatio
 |-------|-------|
 | password | User login (mobile, SPA legacy) |
 | client_credentials | Service to Service (Node → PHP) |
-| authorization_code + PKCE | Mobile, modern SPAs |
+| authorization_code + PKCE | Mobile, modern SPAs: the storage must implement `AuthorizationCodeInterface`, `Oauth2Storage` does not |
 | refresh_token | Token renewal |
 
 ## JWT Claims
