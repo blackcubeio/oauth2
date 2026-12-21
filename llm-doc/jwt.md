@@ -36,8 +36,8 @@ Single instance (measured): the constructor stores the object in `self::$instanc
 
 | Method | Behaviour |
 |---|---|
-| `encode(CypherKeyInterface $key, string $subject, string $issuer, string $audience, array $scopes, int $ttl): string` | claims `iss`, `aud`, `sub`, `iat`, `exp` (now + `$ttl`), `scopes` |
-| `decode(string $token, CypherKeyInterface $key): ?JwtClaims` | checks the **signature only**; wrong key / unreadable → `null`. Measured: an expired token returns its claims. |
+| `encode(CypherKeyInterface $cypherKey, string $subject, string $issuer, string $audience, array $scopes, int $ttl): string` | claims `iss`, `aud`, `sub`, `iat`, `exp` (now + `$ttl`), `scopes` |
+| `decode(string $token, CypherKeyInterface $cypherKey): ?JwtClaims` | checks the **signature only**; wrong key / unreadable → `null`. Measured: an expired token returns its claims. |
 
 - Algorithms: RS256, RS384, RS512, HS256, HS384, HS512. Any other → `InvalidArgumentException` `Unsupported algorithm: X` in `encode()`; `null` in `decode()`.
 - After `decode()`, the caller checks `isExpired()`, `iss`, `aud`.

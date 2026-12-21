@@ -21,11 +21,11 @@
 
 The `CypherKey` must be built before a token is issued: it registers itself only in its constructor, the storage reads it through `queryDefault()`.
 - Measured: no `CypherKey` built → `TokenAction` raises the warning `openssl_sign(): Supplied key param cannot be coerced into a private key` then `Exception` `Unable to sign data.`.
-- dboard: the key is injected into `DboardConfig` (`DboardConfig.php:33`), which its authentication handlers depend on.
+- dboard: the key is injected into `DboardConfig` (`DboardConfig.php:35`), which its authentication handlers depend on.
 
 ## 3. Multi-population
 
 - Population = `issuer` + `audience` + grants + TTL, carried by a `PopulationConfig`.
 - One population (simple case): `TokenAction` / `RevokeAction` receive the container's `PopulationConfig`.
-- Several populations: one `PopulationConfig` + `Oauth2Storage` + `Server` per population, built lazily. Reference: `dboard/src/Services/AddonPopulation.php:56-116` (issuer = audience = population name; `Oauth2Storage` extended with `AuthorizationCodeInterface` for `authorization_code`; `Oauth2ServerFactory::create($storage, $config, [], $responseTypes)`).
+- Several populations: one `PopulationConfig` + `Oauth2Storage` + `Server` per population, built lazily. Reference: `dboard/src/Services/Population.php:56-116` (issuer = audience = population name; `Oauth2Storage` extended with `AuthorizationCodeInterface` for `authorization_code`; `Oauth2ServerFactory::create($storage, $config, [], $responseTypes)`).
 - One signing key per process (`jwt.md`): `JwtValidatorMiddleware` only accepts tokens whose `iss` equals the `id` of that key. For the other populations: `JwtService::decode()` then check `iss`, `aud`, `isExpired()` yourself. Reference: `dboard/src/Services/AccessTokenValidator.php:43-70`.

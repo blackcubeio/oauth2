@@ -13,7 +13,7 @@
 - `$customResponseTypes` of `create()`: `'<type>' => ResponseTypeInterface`.
 - `'token'`: replaces the default `ResponseType\JwtAccessToken`.
 - `'code'`: enables authorization code issuing; the storage must implement `AuthorizationCodeInterface`.
-- Reference: `dboard/src/Services/AddonPopulation.php:101-113`.
+- Reference: `dboard/src/Services/Population.php:101-113`.
 
 ## 3. Custom JWT payload
 
