@@ -6,14 +6,14 @@
 - Identifier = `getQueryStringIdentifier()` = the `grant_type` sent by the client.
 - The identifier must be in `ClientInterface::getAllowedGrants()`: bshaffer checks every grant, custom ones included, with `checkRestrictedGrantType()` (`OAuth2/Controller/TokenController.php:193`).
 - Not needed in `PopulationConfig::$allowedGrants`: the factory only reads `password`, `client_credentials`, `authorization_code`, `refresh_token` and ignores any other name.
-- Reference: `dboard/src/Services/PasskeyGrant.php` (identifier `passkey`), wired in `dboard/src/Handlers/Authentication/Token.php:98-102`.
+- Reference: `dboard/src/Services/PasskeyGrant.php` (identifier `passkey`), wired in `dboard/src/Handlers/Authentication/Token.php:100-104`.
 
 ## 2. Custom response types
 
 - `$customResponseTypes` of `create()`: `'<type>' => ResponseTypeInterface`.
 - `'token'`: replaces the default `ResponseType\JwtAccessToken`.
 - `'code'`: enables authorization code issuing; the storage must implement `AuthorizationCodeInterface`.
-- Reference: `dboard/src/Services/AddonPopulation.php:101-113`.
+- Reference: `dboard/src/Services/Population.php:101-113`.
 
 ## 3. Custom JWT payload
 
@@ -31,7 +31,7 @@
 
 - Extend `AbstractJwtMiddleware`: `extractBearerToken()`, `parseTokenClaims()`, `validateToken()`, `buildJwtConfiguration()` are `protected`.
 - Reference: `dboard/src/Middlewares/JwtAuthMiddleware.php` (cookies, refresh, RBAC).
-- `JwtValidatorMiddleware`: `$cypherKeyClass` and `unauthorized()` are `private`; a subclass can only override `process()`.
+- `JwtValidatorMiddleware`: `$cypherKeyClass`, `$responseFactory`, `$streamFactory` and `unauthorized()` are `private`; a subclass overrides `process()` and the `protected` members inherited from `AbstractJwtMiddleware`: `SIGNERS`, `extractBearerToken()`, `parseTokenClaims()`, `validateToken()`, `buildJwtConfiguration()` (`src/Middlewares/AbstractJwtMiddleware.php:36,49,66,95,126`).
 
 ## 6. Signing key
 

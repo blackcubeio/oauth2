@@ -18,7 +18,7 @@ composer require blackcube/oauth2
 
 ## Philosophy
 
-This package is a toolbox, not a turnkey solution. It provides interfaces and tools, never concrete implementations. The application that integrates it decides everything: storage, tables, business logic, routes.
+This package is a toolbox, not a turnkey solution. It provides interfaces and tools; of those interfaces, it implements only `CypherKeyInterface` (`CypherKey`). The application that integrates it decides everything: storage, tables, business logic, routes.
 
 **Principles:**
 
@@ -115,7 +115,7 @@ Your application must provide implementations for these interfaces per populatio
 |-------|-------|
 | password | User login (mobile, SPA legacy) |
 | client_credentials | Service to Service (Node → PHP) |
-| authorization_code + PKCE | Mobile, modern SPAs |
+| authorization_code + PKCE | Mobile, modern SPAs: the storage must implement `AuthorizationCodeInterface`, `Oauth2Storage` does not |
 | refresh_token | Token renewal |
 
 ## JWT Claims
@@ -219,6 +219,30 @@ the kernel cannot move a file across filesystems, so PHP falls back to a copy an
 the key stops showing up in one go.
 
 ## Middleware Usage
+
+The package does not define `JwtValidatorMiddleware` in the container: its first
+constructor argument, `cypherKeyClass`, is a class name the container cannot
+guess. The application declares it:
+
+```php
+// config/common/di/oauth2.php
+use Blackcube\Oauth2\Middlewares\JwtValidatorMiddleware;
+
+/** @var array $params */
+
+return [
+    JwtValidatorMiddleware::class => [
+        'class' => JwtValidatorMiddleware::class,
+        '__construct()' => [
+            'cypherKeyClass' => $params['blackcube/oauth2']['cypherKeyQueryClass'],
+        ],
+    ],
+];
+```
+
+The other arguments are autowired: `ClockInterface` is bound by the package,
+`ResponseFactoryInterface` and `StreamFactoryInterface` by the application's
+PSR-17 implementation.
 
 ```php
 use Blackcube\Oauth2\Middlewares\JwtValidatorMiddleware;

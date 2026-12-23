@@ -72,7 +72,7 @@ JWT signing key contract.
 | Method | Description |
 |--------|-------------|
 | `getId(): string` | Key ID (typically the issuer name) |
-| `getPublicKey(): string` | PEM public key |
+| `getPublicKey(): string` | PEM public key (or HMAC secret) |
 | `getPrivateKey(): string` | PEM private key (or HMAC secret) |
 | `getAlgorithm(): string` | Algorithm (RS256, HS256…) |
 | `queryById(string $id): ?static` | Find key by ID |
@@ -190,7 +190,7 @@ $server = Oauth2ServerFactory::create(
 );
 ```
 
-Registers grants based on `$config->allowedGrants`: `password`, `client_credentials`, `authorization_code`, `refresh_token`.
+Registers grants based on `$config->allowedGrants`: `password`, `client_credentials`, `authorization_code` (the storage must implement `AuthorizationCodeInterface`, `Oauth2Storage` does not), `refresh_token`.
 
 For BShaffer server configuration and grant details, see the [bshaffer/oauth2-server-php documentation](https://bshaffer.github.io/oauth2-server-php-docs/).
 
@@ -236,7 +236,7 @@ Trait providing PSR-7 ↔ BShaffer request/response conversion. Used by handlers
 |-------|-------|
 | `password` | User login (mobile, SPA legacy) |
 | `client_credentials` | Service to Service (Node → PHP) |
-| `authorization_code` | Mobile, modern SPAs (+ PKCE) |
+| `authorization_code` | Mobile, modern SPAs (+ PKCE): the storage must implement `AuthorizationCodeInterface`, `Oauth2Storage` does not |
 | `refresh_token` | Token renewal |
 
 ## Algorithms
