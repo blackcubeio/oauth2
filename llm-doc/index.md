@@ -22,7 +22,7 @@
 - Access tokens = stateless JWTs, never stored (`Oauth2Storage.php:66-74`): only a refresh token can be revoked.
 - `JwtService::decode()` only checks the signature: expiry (`JwtClaims::isExpired()`), `iss` and `aud` are checked by the caller.
 - The 4 classes of `PopulationConfig` are class-strings: the package calls their static `query*()` methods (`$this->clientClass::queryById()`, `Oauth2Storage.php:79`).
-- RS keys: `rsPublicKey` / `rsPrivateKey` are file paths, not contents; generated on first use (RSA 4096) when missing (`CypherKey.php:17-23`, `111-136`).
+- RS keys: `rsPublicKey` / `rsPrivateKey` are file paths, not contents; generated on first use (RSA 4096) when missing (`CypherKey.php:17-23`, `109-134`).
 - `CypherKey` keeps the last instance built: `queryById()` / `queryDefault()` know one key per process (`CypherKey.php:34`, `44`, `165-178`).
 
 ## Parts

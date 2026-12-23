@@ -220,6 +220,30 @@ the key stops showing up in one go.
 
 ## Middleware Usage
 
+The package does not define `JwtValidatorMiddleware` in the container: its first
+constructor argument, `cypherKeyClass`, is a class name the container cannot
+guess. The application declares it:
+
+```php
+// config/common/di/oauth2.php
+use Blackcube\Oauth2\Middlewares\JwtValidatorMiddleware;
+
+/** @var array $params */
+
+return [
+    JwtValidatorMiddleware::class => [
+        'class' => JwtValidatorMiddleware::class,
+        '__construct()' => [
+            'cypherKeyClass' => $params['blackcube/oauth2']['cypherKeyQueryClass'],
+        ],
+    ],
+];
+```
+
+The other arguments are autowired: `ClockInterface` is bound by the package,
+`ResponseFactoryInterface` and `StreamFactoryInterface` by the application's
+PSR-17 implementation.
+
 ```php
 use Blackcube\Oauth2\Middlewares\JwtValidatorMiddleware;
 

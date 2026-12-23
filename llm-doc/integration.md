@@ -14,14 +14,15 @@
 | To declare | Why |
 |---|---|
 | the 4 classes in `params['blackcube/oauth2']` | they implement the contracts (`contracts.md`) |
-| `CypherKey` in `di` | the package does not declare it (example: `dboard/config/common/di/oauth2.php:17-27`) |
+| `CypherKey` in `di` | the package does not declare it (example: `dboard/config/common/di/oauth2.php:16-26`) |
 | `ScopeProviderInterface` | required by `TokenAction` and `AuthorizeAction` |
 | `ResponseFactoryInterface`, `StreamFactoryInterface` (PSR-17) | handlers and middleware |
+| `JwtValidatorMiddleware` in `di`, with `cypherKeyClass` | its first constructor argument is a class name the container cannot autowire (`src/Middlewares/JwtValidatorMiddleware.php:36-41`); without the definition, `->middleware(JwtValidatorMiddleware::class)` raises `Yiisoft\Di\NotFoundException`. Definition: `'__construct()' => ['cypherKeyClass' => $params['blackcube/oauth2']['cypherKeyQueryClass']]` |
 | routes to `TokenAction` / `RevokeAction` | the package declares no route |
 
 The `CypherKey` must be built before a token is issued: it registers itself only in its constructor, the storage reads it through `queryDefault()`.
 - Measured: no `CypherKey` built → `TokenAction` raises the warning `openssl_sign(): Supplied key param cannot be coerced into a private key` then `Exception` `Unable to sign data.`.
-- dboard: the key is injected into `DboardConfig` (`DboardConfig.php:35`), which its authentication handlers depend on.
+- dboard: the key is injected into `DboardConfig` (`DboardConfig.php:34`), which its authentication handlers depend on.
 
 ## 3. Multi-population
 

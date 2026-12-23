@@ -72,7 +72,7 @@ JWT signing key contract.
 | Method | Description |
 |--------|-------------|
 | `getId(): string` | Key ID (typically the issuer name) |
-| `getPublicKey(): string` | PEM public key |
+| `getPublicKey(): string` | PEM public key (or HMAC secret) |
 | `getPrivateKey(): string` | PEM private key (or HMAC secret) |
 | `getAlgorithm(): string` | Algorithm (RS256, HS256…) |
 | `queryById(string $id): ?static` | Find key by ID |
